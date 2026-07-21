@@ -1,9 +1,7 @@
 <template>
-  <div>
-    <Header />
-    <About />
-    <Services />
-    <Gallery />
-    <Contact />
-  </div>
+  <Header />
+  <About />
+  <Services />
+  <Gallery />
+  <Contact />
 </template>

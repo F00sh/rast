@@ -19,6 +19,6 @@
   },
   "devDependencies": {
     "@nuxtjs/tailwindcss": "^6.13.0",
-    "ngrok": "^5.0.0-beta.2"
+    "ngrok": "^4.3.3"
   }
 }

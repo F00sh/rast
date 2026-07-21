@@ -1,53 +1,276 @@
 <template>
-  <div id="Header" class="relative w-full h-screen flex flex-col items-center justify-center">
-    <div class="desktop-only flex flex-col z-10 top-0 right-0 w-1/2 h-1/2 items-end justify-center bg-[#25544A]">
-      <NuxtLink to="/#about" class="z-10 text-center bg-[#25544A] border border-[#478957] text-[#69BE5C] text-xl tracking-[0.7rem] lg:ml-10 mt-10 w-60 py-4 uppercase shadow-xl">o nama</NuxtLink>
-      <NuxtLink to="/#usluge" class="z-10 text-center bg-[#25544A] border border-[#478957] text-[#69BE5C] text-xl tracking-[0.7rem] lg:ml-10 mt-10 w-60 py-4 uppercase shadow-xl">usluge</NuxtLink>
-      <NuxtLink to="/#galerija" class="z-10 text-center bg-[#25544A] border border-[#478957] text-[#69BE5C] text-xl tracking-[0.7rem] lg:ml-10 mt-10 w-60 py-4 uppercase shadow-xl">galerija</NuxtLink>  
+  <section id="Header" class="hero" aria-labelledby="hero-title">
+    <div class="hero-media">
+      <picture>
+        <source
+          type="image/webp"
+          srcset="/img/optimized/hero-900.webp 900w, /img/optimized/hero-1600.webp 1600w"
+          sizes="100vw"
+        />
+        <img
+          src="/img/optimized/hero-1600.webp"
+          width="1600"
+          height="1067"
+          alt="Uređen mediteranski vrt uz suvremenu kuću"
+          fetchpriority="high"
+        />
+      </picture>
     </div>
-    <div class="bg-[#25544A] w-full lg:w-1/2 h-screen flex flex-col items-center lg:items-start justify-end">
-      <div class="absolute z-20 flex flex-col w-2/3 lg:w-1/4 top-0 mt-20 justify-center items-center lg:items-start">
-        <img class="mobile-only ml-5 lg:ml-0" src="/public/img/logo_new_img.svg" alt="">
-        <img class="desktop-only ml-5 lg:ml-0 lg:mb-5 lg:h-100" src="/public/img/logo_new1_img.svg" alt="">
-        <NuxtLink to="/#kontakt" class="z-10 text-center flex items-center justify-between border-2 border-[#478957] text-[#69BE5C] font-bold text-xl tracking-[0.7rem] mt-10 px-4 pl-7 py-4 uppercase shadow-xl lg:rounded-r-full">kontakt</NuxtLink>
 
+    <div class="hero-content">
+      <div class="hero-main">
+        <div class="hero-copy">
+          <p class="hero-kicker">Hortikultura · Hrvatska i regija</p>
+          <h1 id="hero-title" class="display-title">Priroda, oblikovana za život.</h1>
+          <p class="hero-lead">
+            Od prvog nacrta do posljednje sadnice stvaramo i održavamo zelene prostore koji su lijepi, funkcionalni i dugotrajni.
+          </p>
+          <div class="hero-actions">
+            <NuxtLink class="button button-primary" to="/#kontakt">
+              Započnimo projekt <span aria-hidden="true">↗</span>
+            </NuxtLink>
+            <NuxtLink class="button hero-secondary" to="/#galerija">Pogledajte radove</NuxtLink>
+          </div>
+        </div>
+
+        <img
+          class="hero-brand"
+          src="/img/logo_new_img.svg"
+          width="1024"
+          height="1024"
+          alt="Rast hortikultura — vaš partner u uređenju okućnice"
+        />
       </div>
-      <img src="/public/img/header_new_image.png" alt="">
+
+      <ul class="hero-facts" aria-label="Naše prednosti">
+        <li><strong>01</strong><span>Projektiranje i izvedba</span></li>
+        <li><strong>02</strong><span>Održavanje i njega</span></li>
+        <li><strong>03</strong><span>Projekti svih veličina</span></li>
+      </ul>
     </div>
-  </div>
+  </section>
 </template>
 
-<script lang="ts" setup>
-import { NuxtLink } from '#components'
-import { useRouter } from 'vue-router'
-const router = useRouter()
-
-const navigateTo = (path: string) => {
-  router.push(path)
-}
-
-const text_header_long =
-  "S dugogodišnjim iskustvom, stručnim timom i modernom opremom, osiguravamo visokokvalitetne usluge od projektiranja vrtova do održavanja maslinika. Vaša okućnica u našim rukama postaje mjesto opuštanja i prirodne ljepote."
-</script>
-
 <style scoped>
-.desktop-only {
-  display: none;
+.hero {
+  position: relative;
+  min-height: max(48rem, 100svh);
+  overflow: hidden;
+  padding-top: 5rem;
+  background: var(--forest-900);
+  color: var(--white);
 }
 
-@media screen and (min-width: 1024px) {
-  .desktop-only {
-    display: flex;
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--forest-800);
+}
+
+.hero-media picture,
+.hero-media img {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-media img {
+  object-fit: cover;
+  object-position: 58% center;
+}
+
+.hero-media::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(8, 30, 25, 0.94) 0%, rgba(8, 30, 25, 0.78) 38%, rgba(8, 30, 25, 0.34) 68%, rgba(8, 30, 25, 0.12) 100%),
+    linear-gradient(0deg, rgba(8, 30, 25, 0.65) 0%, transparent 48%);
+  content: "";
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(calc(100% - 2rem), var(--container));
+  min-height: calc(max(48rem, 100svh) - 5rem);
+  flex-direction: column;
+  justify-content: space-between;
+  margin-inline: auto;
+  padding: clamp(4rem, 7vw, 6.5rem) 0 2.4rem;
+}
+
+.hero-content::before {
+  position: absolute;
+  top: clamp(4rem, 7vw, 6.5rem);
+  left: -1rem;
+  width: 0.25rem;
+  height: 6rem;
+  border-radius: 999px;
+  background: var(--clay-500);
+  content: "";
+}
+
+.hero-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.62fr);
+  align-items: center;
+  gap: clamp(3rem, 7vw, 7rem);
+}
+
+.hero-copy {
+  max-width: 42rem;
+}
+
+.hero-brand {
+  display: block;
+  width: min(100%, 22rem);
+  height: auto;
+  justify-self: end;
+}
+
+.hero-kicker {
+  margin: 0 0 1.5rem;
+  color: var(--leaf-400);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero .display-title {
+  max-width: 10ch;
+  font-size: clamp(3.1rem, 7vw, 6.4rem);
+}
+
+.hero-lead {
+  max-width: 34rem;
+  margin: 1.75rem 0 0;
+  color: rgba(255, 254, 249, 0.78);
+  font-size: clamp(1rem, 1.5vw, 1.16rem);
+  font-weight: 300;
+  line-height: 1.85;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2.2rem;
+}
+
+.hero-secondary {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: var(--white);
+}
+
+.hero-secondary:hover {
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--forest-900);
+}
+
+.hero-facts {
+  display: grid;
+  width: min(100%, 47rem);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-facts li {
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding-top: 0.9rem;
+}
+
+.hero-facts strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--clay-500);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.hero-facts span {
+  color: rgba(255, 254, 249, 0.78);
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+@media (max-width: 960px) {
+  .hero-main {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .hero-brand {
+    width: 9rem;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .hero-copy {
+    grid-row: 2;
   }
 }
 
-.mobile-only {
-  display: none;
+@media (max-width: 760px) {
+  .hero {
+    padding-top: 4.5rem;
+  }
+
+  .hero-media img {
+    object-position: 64% center;
+  }
+
+  .hero-media::after {
+    background:
+      linear-gradient(90deg, rgba(8, 30, 25, 0.92) 0%, rgba(8, 30, 25, 0.66) 75%, rgba(8, 30, 25, 0.36) 100%),
+      linear-gradient(0deg, rgba(8, 30, 25, 0.75) 0%, transparent 48%);
+  }
+
+  .hero-content {
+    width: calc(100% - 1.25rem);
+    min-height: calc(max(50rem, 100svh) - 4.5rem);
+    padding: 2.75rem 0 1.5rem;
+  }
+
+  .hero-content::before {
+    top: 2.75rem;
+    left: -0.625rem;
+  }
+
+  .hero-brand {
+    width: 7.5rem;
+  }
+
+  .hero .display-title {
+    max-width: 11ch;
+    font-size: clamp(2.75rem, 13vw, 4.2rem);
+  }
 }
 
-@media screen and (max-width: 1024px) {
-  .mobile-only {
-    display: flex;
+@media (max-width: 560px) {
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .hero-facts {
+    gap: 0.55rem;
+    margin-top: 3rem;
+  }
+
+  .hero-facts span {
+    font-size: 0.65rem;
   }
 }
 </style>

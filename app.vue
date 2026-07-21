@@ -1,11 +1,8 @@
 <template>
-  <div class="bg-[#25544A] font-[var(--bodoni)]">
-    
-      <NuxtRouteAnnouncer />
-      <NuxtLayout>
+  <div class="app-shell">
+    <NuxtRouteAnnouncer />
+    <NuxtLayout>
       <NuxtPage />
-      </NuxtLayout>
-    
+    </NuxtLayout>
   </div>
 </template>
-<script></script>
